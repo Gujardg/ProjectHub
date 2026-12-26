@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A103D"/>
+      <stop offset="100%" stop-color="#701A75"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <circle cx="80" cy="400" r="140" fill="#A855F7" fill-opacity="0.12"/>
+  <rect x="38" y="42" width="168" height="30" rx="15" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
+  <text x="122" y="62" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#F3E8FF" text-anchor="middle" letter-spacing="0.08em">MACHINE LEARNING</text>
+  <text x="40" y="138" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="40" font-weight="800" fill="#FFFFFF">Movie Recs</text>
+  <text x="40" y="176" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="500" fill="#E2E8F0" fill-opacity="0.88">Cosine Similarity Engine</text>
+  <rect x="40" y="206" width="84" height="5" rx="2.5" fill="url(#ac)"/>
+  <g transform="translate(430, 55)">
+    
+      <rect x="12" y="64" width="110" height="170" rx="14" fill="#312E81" stroke="#FFFFFF" stroke-opacity="0.2" transform="rotate(-10 67 149)"/>
+      <rect x="208" y="64" width="110" height="170" rx="14" fill="#4A044E" stroke="#FFFFFF" stroke-opacity="0.2" transform="rotate(10 263 149)"/>
+      <rect x="96" y="42" width="138" height="214" rx="18" fill="url(#ac)" stroke="#FFFFFF" stroke-width="2.5"/>
+      <circle cx="165" cy="142" r="34" fill="#0F172A" fill-opacity="0.5"/>
+      <polygon points="156,124 188,142 156,160" fill="#FFFFFF"/>
+      <rect x="118" y="200" width="94" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.8"/>
+      <rect x="132" y="220" width="66" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.45"/>
+      <path d="M55 292 Q165 245 275 292" fill="none" stroke="#FDE047" stroke-width="3" stroke-dasharray="6 6"/>
+  </g>
+  <text x="40" y="410" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" fill-opacity="0.55" letter-spacing="0.06em">PROJECTHUB REFERENCE</text>
+</svg>

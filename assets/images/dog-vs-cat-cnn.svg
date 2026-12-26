@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <circle cx="80" cy="400" r="140" fill="#38BDF8" fill-opacity="0.12"/>
+  <rect x="38" y="42" width="168" height="30" rx="15" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
+  <text x="122" y="62" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#F3E8FF" text-anchor="middle" letter-spacing="0.08em">DEEP LEARNING</text>
+  <text x="40" y="138" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="40" font-weight="800" fill="#FFFFFF">Dog vs Cat</text>
+  <text x="40" y="176" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="500" fill="#E2E8F0" fill-opacity="0.88">CNN Image Classifier</text>
+  <rect x="40" y="206" width="84" height="5" rx="2.5" fill="url(#ac)"/>
+  <g transform="translate(430, 55)">
+    
+      <rect x="14" y="48" width="140" height="218" rx="20" fill="#0F172A" fill-opacity="0.7" stroke="#38BDF8" stroke-width="3"/>
+      <rect x="176" y="48" width="140" height="218" rx="20" fill="#0F172A" fill-opacity="0.7" stroke="#F472B6" stroke-width="3"/>
+      <circle cx="84" cy="136" r="36" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="3"/>
+      <text x="84" y="148" font-size="38" text-anchor="middle">🐶</text>
+      <text x="84" y="218" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#BAE6FD" text-anchor="middle">DOG 98%</text>
+      <circle cx="246" cy="136" r="36" fill="#F472B6" fill-opacity="0.22" stroke="#F472B6" stroke-width="3"/>
+      <text x="246" y="148" font-size="38" text-anchor="middle">🐱</text>
+      <text x="246" y="218" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#FBCFE8" text-anchor="middle">CAT 97%</text>
+      <text x="165" y="170" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" text-anchor="middle">VS</text>
+  </g>
+  <text x="40" y="410" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" fill-opacity="0.55" letter-spacing="0.06em">PROJECTHUB REFERENCE</text>
+</svg>

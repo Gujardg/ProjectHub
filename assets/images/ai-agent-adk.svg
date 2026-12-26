@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1145"/>
+      <stop offset="100%" stop-color="#3B1D7A"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <circle cx="80" cy="400" r="140" fill="#38BDF8" fill-opacity="0.12"/>
+  <rect x="38" y="42" width="168" height="30" rx="15" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
+  <text x="122" y="62" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#F3E8FF" text-anchor="middle" letter-spacing="0.08em">ARTIFICIAL AI</text>
+  <text x="40" y="138" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="40" font-weight="800" fill="#FFFFFF">AI Agent</text>
+  <text x="40" y="176" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="500" fill="#E2E8F0" fill-opacity="0.88">Autonomous ADK Workflows</text>
+  <rect x="40" y="206" width="84" height="5" rx="2.5" fill="url(#ac)"/>
+  <g transform="translate(430, 55)">
+    
+      <rect x="10" y="10" width="310" height="310" rx="24" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <line x1="165" y1="165" x2="78" y2="85" stroke="#A855F7" stroke-width="3" stroke-dasharray="6 6"/>
+      <line x1="165" y1="165" x2="255" y2="85" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 6"/>
+      <line x1="165" y1="165" x2="78" y2="245" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 6"/>
+      <line x1="165" y1="165" x2="255" y2="245" stroke="#A855F7" stroke-width="3" stroke-dasharray="6 6"/>
+      <circle cx="165" cy="165" r="46" fill="url(#ac)" stroke="#FFFFFF" stroke-width="3"/>
+      <text x="165" y="172" font-family="Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="middle">ADK</text>
+      <circle cx="78" cy="85" r="28" fill="#2E1065" stroke="#A855F7" stroke-width="2.5"/>
+      <rect x="66" y="74" width="24" height="22" rx="4" fill="none" stroke="#E9D5FF" stroke-width="2.5"/>
+      <circle cx="255" cy="85" r="28" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
+      <ellipse cx="255" cy="79" rx="12" ry="5" fill="none" stroke="#BAE6FD" stroke-width="2.2"/>
+      <path d="M243 79v12c0 3 5 5 12 5s12-2 12-5V79" fill="none" stroke="#BAE6FD" stroke-width="2.2"/>
+      <circle cx="78" cy="245" r="28" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
+      <circle cx="78" cy="245" r="9" fill="none" stroke="#BAE6FD" stroke-width="2.5"/>
+      <circle cx="255" cy="245" r="28" fill="#2E1065" stroke="#A855F7" stroke-width="2.5"/>
+      <path d="M243 245l8 8 15-16" fill="none" stroke="#E9D5FF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="40" y="410" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" fill-opacity="0.55" letter-spacing="0.06em">PROJECTHUB REFERENCE</text>
+</svg>
