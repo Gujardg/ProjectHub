@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | ProjectHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-logo-icon"><i class="fa-solid fa-shield-halved"></i></span>
+        <span>PROJECT<span>HUB</span> <small style="font-size:0.75rem;color:var(--secondary-text);font-weight:600;">ADMIN</small></span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Site</a>
+        <button type="button" class="btn btn-secondary btn-sm admin-mobile-toggle" id="adminSidebarToggle"><i class="fa-solid fa-bars"></i> Menu</button>
+        <button type="button" class="btn btn-primary btn-sm hidden" id="adminLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Separate Admin Login Gate -->
+  <div id="adminLoginGate" class="admin-gate-wrapper">
+    <div class="admin-gate-card">
+      <div class="section-badge"><i class="fa-solid fa-lock"></i> Restricted Access</div>
+      <h1 style="font-size:1.65rem;margin-bottom:8px;">Admin Portal Login</h1>
+      <p class="card-text" style="margin-bottom:22px;">
+        Only users with an authorized <code>admin</code> role in Supabase <code>profiles</code> can manage projects, payments, team members, and site content.
+      </p>
+      <div id="adminGateAlert" class="alert-banner hidden"></div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="adminEmail">Admin Email</label>
+          <input type="email" id="adminEmail" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Admin Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Workspace (16 Sections) -->
+  <div id="adminWorkspace" class="admin-layout hidden">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-title">Core</div>
+      <button type="button" class="admin-nav-btn active" data-section="overview"><i class="fa-solid fa-chart-pie"></i> Dashboard Overview</button>
+      <button type="button" class="admin-nav-btn" data-section="students"><i class="fa-solid fa-user-graduate"></i> Student Management</button>
+
+      <div class="admin-sidebar-title">Marketplace</div>
+      <button type="button" class="admin-nav-btn" data-section="projects"><i class="fa-solid fa-folder-tree"></i> Project Management</button>
+      <button type="button" class="admin-nav-btn" data-section="add-project"><i class="fa-solid fa-plus-circle"></i> Add New Project</button>
+      <button type="button" class="admin-nav-btn" data-section="edit-project"><i class="fa-solid fa-pen-to-square"></i> Edit Projects</button>
+      <button type="button" class="admin-nav-btn" data-section="delete-project"><i class="fa-solid fa-trash-can"></i> Delete Projects</button>
+      <button type="button" class="admin-nav-btn" data-section="categories"><i class="fa-solid fa-tags"></i> Project Categories</button>
+
+      <div class="admin-sidebar-title">Operations</div>
+      <button type="button" class="admin-nav-btn" data-section="custom-requests"><i class="fa-solid fa-code-pull-request"></i> Custom Project Requests</button>
+      <button type="button" class="admin-nav-btn" data-section="quotations"><i class="fa-solid fa-file-invoice-dollar"></i> Quotation Management</button>
+      <button type="button" class="admin-nav-btn" data-section="orders"><i class="fa-solid fa-box"></i> Order Management</button>
+      <button type="button" class="admin-nav-btn" data-section="payments"><i class="fa-solid fa-credit-card"></i> Payment Management</button>
+
+      <div class="admin-sidebar-title">Website &amp; Support</div>
+      <button type="button" class="admin-nav-btn" data-section="team"><i class="fa-solid fa-users"></i> Team Management</button>
+      <button type="button" class="admin-nav-btn" data-section="messages"><i class="fa-solid fa-envelope"></i> Contact Messages</button>
+      <button type="button" class="admin-nav-btn" data-section="faqs"><i class="fa-solid fa-circle-question"></i> FAQ Management</button>
+      <button type="button" class="admin-nav-btn" data-section="content"><i class="fa-solid fa-sliders"></i> Website Content</button>
+      <button type="button" class="admin-nav-btn" data-section="reports"><i class="fa-solid fa-chart-column"></i> Reports &amp; Analytics</button>
+    </aside>
+
+    <main class="admin-main">
+      <!-- 1. Dashboard Overview -->
+      <section class="admin-section active" id="sec-overview">
+        <div class="admin-topbar">
+          <div>
+            <h2>Dashboard Overview</h2>
+            <p style="color:var(--secondary-text);">Live counts directly from Supabase tables.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="refreshAdminBtn"><i class="fa-solid fa-rotate"></i> Refresh Data</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><div class="stat-value" id="admStatStudents">0</div><div class="stat-label">Registered Students</div></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-cubes"></i></div><div><div class="stat-value" id="admStatProjects">0</div><div class="stat-label">Total Projects</div></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-code-branch"></i></div><div><div class="stat-value" id="admStatRequests">0</div><div class="stat-label">Custom Requests</div></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div><div><div class="stat-value" id="admStatRevenue">0</div><div class="stat-label">Verified Revenue</div></div></div>
+        </div>
+      </section>
+
+      <!-- 2. Student Management -->
+      <section class="admin-section" id="sec-students">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Student Management</h3></div>
+          <div class="table-responsive" id="adminStudentsTable"></div>
+        </div>
+      </section>
+
+      <!-- 3. Project Management -->
+      <section class="admin-section" id="sec-projects">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header">
+            <h3>Project Management</h3>
+            <button type="button" class="btn btn-primary btn-sm" data-jump="add-project"><i class="fa-solid fa-plus"></i> Add New Project</button>
+          </div>
+          <div class="table-responsive" id="adminProjectsTable"></div>
+        </div>
+      </section>
+
+      <!-- 4. Add New Project -->
+      <section class="admin-section" id="sec-add-project">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Add New Project</h3></div>
+          <form id="adminAddProjectForm">
+            <div class="grid-2" style="gap:16px;">
+              <div class="form-group"><label class="form-label">Project Name *</label><input type="text" id="newProjTitle" class="form-control" required /></div>
+              <div class="form-group"><label class="form-label">Category *</label><select id="newProjCategory" class="form-select" required></select></div>
+              <div class="form-group"><label class="form-label">Technologies (comma-separated) *</label><input type="text" id="newProjTech" class="form-control" placeholder="HTML, CSS, JS, Python" required /></div>
+              <div class="form-group"><label class="form-label">Price (INR) *</label><input type="number" id="newProjPrice" class="form-control" min="0" required /></div>
+              <div class="form-group"><label class="form-label">Difficulty Level</label><select id="newProjDifficulty" class="form-select"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+              <div class="form-group"><label class="form-label">Project Type</label><select id="newProjType" class="form-select"><option>Mini Project</option><option selected>Major Project</option><option>Final Year Project</option></select></div>
+              <div class="form-group"><label class="form-label">Project Image URL</label><input type="url" id="newProjImageUrl" class="form-control" placeholder="https://..." /></div>
+              <div class="form-group"><label class="form-label">Or Upload Project Image</label><input type="file" id="newProjImageFile" class="form-control" accept="image/*" /></div>
+              <div class="form-group"><label class="form-label">Live Demo URL</label><input type="url" id="newProjDemoUrl" class="form-control" placeholder="https://..." /></div>
+              <div class="form-group"><label class="form-label">Demo Video URL</label><input type="url" id="newProjVideoUrl" class="form-control" placeholder="https://..." /></div>
+              <div class="form-group"><label class="form-label">Upload Source Code (.zip)</label><input type="file" id="newProjSourceFile" class="form-control" accept=".zip,.rar,.7z" /></div>
+              <div class="form-group"><label class="form-label">Upload Documentation (.pdf/.docx)</label><input type="file" id="newProjDocFile" class="form-control" accept=".pdf,.doc,.docx" /></div>
+            </div>
+            <div class="form-group"><label class="form-label">Short Description *</label><textarea id="newProjDesc" class="form-textarea" rows="2" required></textarea></div>
+            <div class="form-group"><label class="form-label">Full Overview / Introduction</label><textarea id="newProjFullDesc" class="form-textarea" rows="3"></textarea></div>
+            <div class="form-group"><label class="form-label">Problem Statement</label><textarea id="newProjProblem" class="form-textarea" rows="2"></textarea></div>
+            <div class="form-group"><label class="form-label">Objectives</label><textarea id="newProjObjectives" class="form-textarea" rows="2"></textarea></div>
+            <div class="form-group"><label class="form-label">Features (comma-separated)</label><input type="text" id="newProjFeatures" class="form-control" /></div>
+            <div class="form-group"><label class="form-label">Screenshot URLs (comma-separated)</label><input type="text" id="newProjScreenshots" class="form-control" /></div>
+            <div class="form-group">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:600;">
+                <input type="checkbox" id="newProjPublished" checked /> Publish Project Immediately
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Project to Supabase</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 5. Edit Projects -->
+      <section class="admin-section" id="sec-edit-project">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Edit Projects</h3></div>
+          <div class="form-group">
+            <label class="form-label" for="editProjSelect">Select Project to Edit</label>
+            <select id="editProjSelect" class="form-select"></select>
+          </div>
+          <form id="adminEditProjectForm" class="hidden">
+            <input type="hidden" id="editProjId" />
+            <div class="grid-2" style="gap:16px;">
+              <div class="form-group"><label class="form-label">Project Name</label><input type="text" id="editProjTitle" class="form-control" required /></div>
+              <div class="form-group"><label class="form-label">Category</label><select id="editProjCategory" class="form-select" required></select></div>
+              <div class="form-group"><label class="form-label">Technologies</label><input type="text" id="editProjTech" class="form-control" required /></div>
+              <div class="form-group"><label class="form-label">Price (INR)</label><input type="number" id="editProjPrice" class="form-control" min="0" required /></div>
+              <div class="form-group"><label class="form-label">Image URL</label><input type="url" id="editProjImageUrl" class="form-control" /></div>
+              <div class="form-group"><label class="form-label">Live Demo URL</label><input type="url" id="editProjDemoUrl" class="form-control" /></div>
+            </div>
+            <div class="form-group"><label class="form-label">Description</label><textarea id="editProjDesc" class="form-textarea" rows="3" required></textarea></div>
+            <div class="form-group">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:600;">
+                <input type="checkbox" id="editProjPublished" /> Published
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Update Project</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 6. Delete Projects -->
+      <section class="admin-section" id="sec-delete-project">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Delete Projects</h3></div>
+          <div id="adminDeleteProjectsList"></div>
+        </div>
+      </section>
+
+      <!-- 7. Project Categories -->
+      <section class="admin-section" id="sec-categories">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Project Categories</h3></div>
+          <form id="adminAddCategoryForm" style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+            <input type="text" id="newCatName" class="form-control" style="max-width:260px;" placeholder="Category Name" required />
+            <input type="text" id="newCatIcon" class="form-control" style="max-width:220px;" placeholder="FontAwesome e.g. fa-solid fa-code" required />
+            <button type="submit" class="btn btn-primary btn-sm">Add Category</button>
+          </form>
+          <div class="table-responsive" id="adminCategoriesTable"></div>
+        </div>
+      </section>
+
+      <!-- 8. Custom Project Requests -->
+      <section class="admin-section" id="sec-custom-requests">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Custom Project Requests</h3></div>
+          <div class="table-responsive" id="adminCustomRequestsTable"></div>
+        </div>
+      </section>
+
+      <!-- 9. Quotation Management -->
+      <section class="admin-section" id="sec-quotations">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Quotation Management</h3></div>
+          <form id="adminQuotationForm" class="grid-2" style="gap:16px;">
+            <div class="form-group">
+              <label class="form-label">Select Custom Request</label>
+              <select id="quoteRequestSelect" class="form-select" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Quotation Amount (INR)</label>
+              <input type="number" id="quoteAmountInput" class="form-control" min="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Update Status</label>
+              <select id="quoteStatusSelect" class="form-select">
+                <option value="Under Review">Under Review</option>
+                <option value="Quotation Sent" selected>Quotation Sent</option>
+                <option value="Project Assigned">Project Assigned</option>
+                <option value="Development Started">Development Started</option>
+                <option value="Testing">Testing</option>
+                <option value="Completed">Completed</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Assign Team Member</label>
+              <input type="text" id="quoteAssignMember" class="form-control" placeholder="Team member name" />
+            </div>
+            <div style="grid-column:1 / -1;">
+              <button type="submit" class="btn btn-primary">Save Quotation &amp; Status</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 10. Order Management -->
+      <section class="admin-section" id="sec-orders">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Order Management</h3></div>
+          <div class="table-responsive" id="adminOrdersTable"></div>
+        </div>
+      </section>
+
+      <!-- 11. Payment Management -->
+      <section class="admin-section" id="sec-payments">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Payment Management</h3></div>
+          <div class="table-responsive" id="adminPaymentsTable"></div>
+        </div>
+      </section>
+
+      <!-- 12. Team Management -->
+      <section class="admin-section" id="sec-team">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Team Management</h3></div>
+          <form id="adminAddTeamForm" class="grid-2" style="gap:16px;margin-bottom:24px;">
+            <div class="form-group"><label class="form-label">Member Name *</label><input type="text" id="teamNameInput" class="form-control" required /></div>
+            <div class="form-group"><label class="form-label">Designation *</label><input type="text" id="teamRoleInput" class="form-control" required /></div>
+            <div class="form-group"><label class="form-label">Skills (comma-separated) *</label><input type="text" id="teamSkillsInput" class="form-control" required /></div>
+            <div class="form-group"><label class="form-label">Profile Image URL</label><input type="url" id="teamPhotoInput" class="form-control" /></div>
+            <div class="form-group"><label class="form-label">Display Order</label><input type="number" id="teamOrderInput" class="form-control" value="1" min="1" /></div>
+            <div style="display:flex;align-items:flex-end;padding-bottom:18px;">
+              <button type="submit" class="btn btn-primary btn-block">Add Team Member</button>
+            </div>
+          </form>
+          <div class="table-responsive" id="adminTeamTable"></div>
+        </div>
+      </section>
+
+      <!-- 13. Contact Messages -->
+      <section class="admin-section" id="sec-messages">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Contact Messages</h3></div>
+          <div class="table-responsive" id="adminMessagesTable"></div>
+        </div>
+      </section>
+
+      <!-- 14. FAQ Management -->
+      <section class="admin-section" id="sec-faqs">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>FAQ Management</h3></div>
+          <form id="adminAddFaqForm" style="margin-bottom:24px;">
+            <div class="form-group"><label class="form-label">Question *</label><input type="text" id="faqQuestionInput" class="form-control" required /></div>
+            <div class="form-group"><label class="form-label">Answer *</label><textarea id="faqAnswerInput" class="form-textarea" rows="3" required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-sm">Add FAQ</button>
+          </form>
+          <div class="table-responsive" id="adminFaqsTable"></div>
+        </div>
+      </section>
+
+      <!-- 15. Website Content Management -->
+      <section class="admin-section" id="sec-content">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Website Content &amp; Contact Placeholders</h3></div>
+          <form id="adminContentForm" class="grid-2" style="gap:16px;">
+            <div class="form-group"><label class="form-label">Hero Image URL</label><input type="url" id="siteHeroImageUrl" class="form-control" placeholder="https://..." /></div>
+            <div class="form-group"><label class="form-label">Official Email</label><input type="email" id="siteOfficialEmail" class="form-control" /></div>
+            <div class="form-group"><label class="form-label">WhatsApp Number</label><input type="text" id="siteWhatsapp" class="form-control" /></div>
+            <div class="form-group"><label class="form-label">Contact Number</label><input type="text" id="sitePhone" class="form-control" /></div>
+            <div class="form-group"><label class="form-label">Instagram URL</label><input type="url" id="siteInstagram" class="form-control" /></div>
+            <div class="form-group"><label class="form-label">LinkedIn URL</label><input type="url" id="siteLinkedin" class="form-control" /></div>
+            <div class="form-group"><label class="form-label">YouTube URL</label><input type="url" id="siteYoutube" class="form-control" /></div>
+            <div style="display:flex;align-items:flex-end;padding-bottom:18px;">
+              <button type="submit" class="btn btn-primary btn-block">Save Website Content</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 16. Reports and Analytics -->
+      <section class="admin-section" id="sec-reports">
+        <div class="admin-panel-card">
+          <div class="admin-panel-header"><h3>Reports &amp; Analytics</h3></div>
+          <div id="adminReportsSummary"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

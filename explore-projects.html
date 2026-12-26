@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Projects | ProjectHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-logo-icon"><i class="fa-solid fa-layer-group"></i></span>
+        <span>PROJECT<span>HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore-projects.html" class="nav-link active">Explore Projects</a>
+        <a href="services.html" class="nav-link">Our Services</a>
+        <a href="my-projects.html" class="nav-link">My Projects</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <div class="mobile-auth-slot hidden" id="mobileAuthSlot"></div>
+      </nav>
+      <div class="nav-actions">
+        <div class="auth-guest-btns" id="guestNavActions">
+          <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+        </div>
+        <div class="profile-menu-wrapper hidden" id="userNavActions">
+          <button type="button" class="profile-trigger" id="profileDropdownTrigger">
+            <span class="profile-avatar" id="headerUserAvatar"><i class="fa-solid fa-user"></i></span>
+            <span class="profile-name" id="headerUserName">Student</span>
+            <i class="fa-solid fa-chevron-down" style="font-size:0.75rem;color:var(--secondary-text);"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdownMenu">
+            <a href="dashboard.html" class="dropdown-item"><i class="fa-solid fa-gauge-high"></i> Student Dashboard</a>
+            <a href="profile.html" class="dropdown-item"><i class="fa-solid fa-id-card"></i> My Profile</a>
+            <a href="profile.html#account-settings" class="dropdown-item"><i class="fa-solid fa-gear"></i> Account Settings</a>
+            <a href="profile.html#change-password" class="dropdown-item"><i class="fa-solid fa-key"></i> Change Password</a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item logout-btn" id="headerLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Explore Academic Projects</h1>
+      <p>Browse project categories, filter by technology stack, and preview live demonstrations before purchasing.</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- 12 Animated Project Categories -->
+    <section class="section section-lavender" style="padding-bottom:48px;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:34px;">
+          <div class="section-badge"><i class="fa-solid fa-grid-2"></i> 12 Core Categories</div>
+          <h2 class="section-title">Project <span>Categories</span></h2>
+        </div>
+
+        <div class="category-grid" id="categoryCardsGrid">
+          <!-- Populated cleanly with the 12 categories -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filters & Project Grid -->
+    <section class="section" style="padding-top:48px;">
+      <div class="container">
+        <div class="filter-bar">
+          <input type="search" id="projectSearchInput" class="form-control" placeholder="Search projects by title, keyword, or feature..." />
+          <select id="filterCategorySelect" class="form-select">
+            <option value="all">All Categories</option>
+          </select>
+          <select id="filterTechSelect" class="form-select">
+            <option value="all">All Technologies</option>
+          </select>
+          <select id="sortPriceSelect" class="form-select">
+            <option value="newest">Sort: Latest</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+          <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+        </div>
+
+        <div id="projectsContainer">
+          <!-- Rendered dynamically by js/projects.js from Supabase + js/projects-data.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <p>&copy; <span id="footerYear">2026</span> ProjectHub. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Our Services</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/projects-data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

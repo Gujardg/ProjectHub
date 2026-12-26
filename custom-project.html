@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Custom Project | ProjectHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-logo-icon"><i class="fa-solid fa-layer-group"></i></span>
+        <span>PROJECT<span>HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore-projects.html" class="nav-link">Explore Projects</a>
+        <a href="services.html" class="nav-link active">Our Services</a>
+        <a href="my-projects.html" class="nav-link">My Projects</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <div class="mobile-auth-slot hidden" id="mobileAuthSlot"></div>
+      </nav>
+      <div class="nav-actions">
+        <div class="auth-guest-btns" id="guestNavActions">
+          <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+        </div>
+        <div class="profile-menu-wrapper hidden" id="userNavActions">
+          <button type="button" class="profile-trigger" id="profileDropdownTrigger">
+            <span class="profile-avatar" id="headerUserAvatar"><i class="fa-solid fa-user"></i></span>
+            <span class="profile-name" id="headerUserName">Student</span>
+            <i class="fa-solid fa-chevron-down" style="font-size:0.75rem;color:var(--secondary-text);"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdownMenu">
+            <a href="dashboard.html" class="dropdown-item"><i class="fa-solid fa-gauge-high"></i> Student Dashboard</a>
+            <a href="profile.html" class="dropdown-item"><i class="fa-solid fa-id-card"></i> My Profile</a>
+            <a href="profile.html#account-settings" class="dropdown-item"><i class="fa-solid fa-gear"></i> Account Settings</a>
+            <a href="profile.html#change-password" class="dropdown-item"><i class="fa-solid fa-key"></i> Change Password</a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item logout-btn" id="headerLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Custom Project Development Request</h1>
+      <p>Share your academic requirements. Our development team will review your idea and send a tailored quotation.</p>
+    </div>
+  </section>
+
+  <main class="dashboard-wrapper">
+    <div class="container" style="max-width:920px;">
+      <div id="customAuthCheck" class="empty-state-box">
+        <div class="spinner" style="margin:0 auto 12px;"></div>
+        <p>Checking student session...</p>
+      </div>
+
+      <div id="customFormCard" class="card hidden">
+        <h2 style="font-size:1.55rem;margin-bottom:6px;">Project Requirement Form</h2>
+        <p class="card-text" style="margin-bottom:24px;">Your profile details are auto-filled. Complete the project specification below.</p>
+
+        <div id="customSuccessBanner" class="alert-banner alert-success hidden"></div>
+
+        <form id="customProjectForm">
+          <div class="grid-2" style="gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="cpStudentName">Student Name <span class="required">*</span></label>
+              <input type="text" id="cpStudentName" class="form-control" readonly required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cpEmail">Email <span class="required">*</span></label>
+              <input type="email" id="cpEmail" class="form-control" readonly required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cpMobile">Mobile Number <span class="required">*</span></label>
+              <input type="tel" id="cpMobile" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cpCollege">College Name <span class="required">*</span></label>
+              <input type="text" id="cpCollege" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cpEducation">Education <span class="required">*</span></label>
+              <select id="cpEducation" class="form-select" required>
+                <option value="">Select Education</option>
+                <option value="Diploma">Diploma</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="BE">BE</option>
+                <option value="BCA">BCA</option>
+                <option value="BSc">BSc</option>
+                <option value="BCS">BCS</option>
+                <option value="MCA">MCA</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cpBranch">Branch <span class="required">*</span></label>
+              <input type="text" id="cpBranch" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cpAcademicYear">Academic Year <span class="required">*</span></label>
+              <select id="cpAcademicYear" class="form-select" required>
+                <option value="">Select Academic Year</option>
+                <option value="First Year">First Year</option>
+                <option value="Second Year">Second Year</option>
+                <option value="Third Year">Third Year</option>
+                <option value="Final Year">Final Year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cpProjectType">Project Type <span class="required">*</span></label>
+              <select id="cpProjectType" class="form-select" required>
+                <option value="">Select Project Type</option>
+                <option value="Mini Project">Mini Project</option>
+                <option value="Major Project">Major Project</option>
+                <option value="Final Year Project">Final Year Project</option>
+                <option value="Custom Project">Custom Project</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="cpProjectTitle">Project Title <span class="required">*</span></label>
+              <input type="text" id="cpProjectTitle" class="form-control" placeholder="Enter your project title" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cpCategory">Project Category <span class="required">*</span></label>
+              <select id="cpCategory" class="form-select" required>
+                <option value="">Select Category</option>
+                <option value="Android Development">Android Development</option>
+                <option value="Web Application Development">Web Application Development</option>
+                <option value="Machine Learning">Machine Learning</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Python Development">Python Development</option>
+                <option value="Java Development">Java Development</option>
+                <option value="Deep Learning">Deep Learning</option>
+                <option value="IoT Development">IoT Development</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Database Projects">Database Projects</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cpDescription">Project Description <span class="required">*</span></label>
+            <textarea id="cpDescription" class="form-textarea" rows="4" placeholder="Explain your project idea, modules, and expected workflow..." required></textarea>
+          </div>
+
+          <div class="grid-2" style="gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="cpTech">Required Technologies <span class="required">*</span></label>
+              <input type="text" id="cpTech" class="form-control" placeholder="e.g., HTML, CSS, JS, Python, Supabase" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cpBudget">Budget (INR) <span class="required">*</span></label>
+              <input type="number" id="cpBudget" class="form-control" min="0" placeholder="Estimated budget" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cpFeatures">Required Features <span class="required">*</span></label>
+            <textarea id="cpFeatures" class="form-textarea" rows="3" placeholder="List key features, user roles, or integrations needed..." required></textarea>
+          </div>
+
+          <div class="grid-2" style="gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="cpDeadline">Expected Deadline <span class="required">*</span></label>
+              <input type="date" id="cpDeadline" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cpRefFile">Reference File Upload (Optional)</label>
+              <input type="file" id="cpRefFile" class="form-control" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.zip" />
+              <span class="form-hint">Synopsis, PPT, or requirement sheet (max 10 MB)</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitCustomProjectBtn">
+            <i class="fa-solid fa-paper-plane"></i> Submit Custom Project Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/custom-project.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration | ProjectHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-logo-icon"><i class="fa-solid fa-layer-group"></i></span>
+        <span>PROJECT<span>HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore-projects.html" class="nav-link">Explore Projects</a>
+        <a href="services.html" class="nav-link">Our Services</a>
+        <a href="my-projects.html" class="nav-link">My Projects</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-container">
+      <div class="auth-split slide-up-enter">
+        <div class="auth-side-panel">
+          <div>
+            <div class="section-badge" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.25);">
+              <i class="fa-solid fa-user-graduate"></i> Join ProjectHub
+            </div>
+            <h2>Create Your Student Account</h2>
+            <p>Get your unique Student ID, personalized dashboard, custom project booking, and secure resource downloads.</p>
+          </div>
+          <div class="auth-feature-list">
+            <div class="auth-feature-item"><i class="fa-solid fa-id-badge"></i><span>Auto-generated Unique Student ID</span></div>
+            <div class="auth-feature-item"><i class="fa-solid fa-envelope-circle-check"></i><span>Email verification &amp; secure login</span></div>
+            <div class="auth-feature-item"><i class="fa-solid fa-lock"></i><span>Private Row-Level-Secured student profile</span></div>
+          </div>
+        </div>
+
+        <div class="auth-form-panel">
+          <div class="auth-form-header">
+            <h1>Student Registration</h1>
+            <p>Fill in your academic and personal details below</p>
+          </div>
+
+          <div id="registerAlertBox" class="alert-banner hidden"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label class="form-label">Profile Photo (Optional)</label>
+              <div class="avatar-upload-row">
+                <div class="avatar-preview-circle" id="regAvatarPreview"><i class="fa-solid fa-user"></i></div>
+                <div style="flex:1;">
+                  <input type="file" id="regProfilePhoto" class="form-control" accept="image/png,image/jpeg,image/webp" />
+                  <span class="form-hint">JPG, PNG or WebP (max 2 MB)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="regFullName">Full Name <span class="required">*</span></label>
+                <input type="text" id="regFullName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regMobile">Mobile Number <span class="required">*</span></label>
+                <input type="tel" id="regMobile" class="form-control" pattern="[0-9+\-\s]{10,15}" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="regEmail">Email Address <span class="required">*</span></label>
+                <input type="email" id="regEmail" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regAge">Age <span class="required">*</span></label>
+                <input type="number" id="regAge" class="form-control" min="15" max="80" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="regPassword">Password <span class="required">*</span></label>
+                <div class="password-field-wrap">
+                  <input type="password" id="regPassword" class="form-control" minlength="6" required />
+                  <button type="button" class="password-toggle-btn" data-toggle-target="regPassword" aria-label="Toggle password visibility"><i class="fa-regular fa-eye"></i></button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regConfirmPassword">Confirm Password <span class="required">*</span></label>
+                <div class="password-field-wrap">
+                  <input type="password" id="regConfirmPassword" class="form-control" minlength="6" required />
+                  <button type="button" class="password-toggle-btn" data-toggle-target="regConfirmPassword" aria-label="Toggle password visibility"><i class="fa-regular fa-eye"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="regEducation">Education <span class="required">*</span></label>
+                <select id="regEducation" class="form-select" required>
+                  <option value="">Select Education</option>
+                  <option value="Diploma">Diploma</option>
+                  <option value="B.Tech">B.Tech</option>
+                  <option value="BE">BE</option>
+                  <option value="BCA">BCA</option>
+                  <option value="BSc">BSc</option>
+                  <option value="BCS">BCS</option>
+                  <option value="MCA">MCA</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regAcademicYear">Academic Year <span class="required">*</span></label>
+                <select id="regAcademicYear" class="form-select" required>
+                  <option value="">Select Year</option>
+                  <option value="First Year">First Year</option>
+                  <option value="Second Year">Second Year</option>
+                  <option value="Third Year">Third Year</option>
+                  <option value="Final Year">Final Year</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="regCollege">College Name <span class="required">*</span></label>
+                <input type="text" id="regCollege" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regBranch">Branch / Department <span class="required">*</span></label>
+                <input type="text" id="regBranch" class="form-control" placeholder="e.g., Computer Engineering / IT" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regCity">City <span class="required">*</span></label>
+              <input type="text" id="regCity" class="form-control" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="registerSubmitBtn">
+              <i class="fa-solid fa-user-plus"></i> Create Student Account
+            </button>
+          </form>
+
+          <p class="auth-footer-note">
+            Already registered? <a href="login.html" class="auth-link">Login here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

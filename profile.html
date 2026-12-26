@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile | ProjectHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-logo-icon"><i class="fa-solid fa-layer-group"></i></span>
+        <span>PROJECT<span>HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore-projects.html" class="nav-link">Explore Projects</a>
+        <a href="services.html" class="nav-link">Our Services</a>
+        <a href="my-projects.html" class="nav-link">My Projects</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <div class="mobile-auth-slot hidden" id="mobileAuthSlot"></div>
+      </nav>
+      <div class="nav-actions">
+        <div class="auth-guest-btns" id="guestNavActions">
+          <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+        </div>
+        <div class="profile-menu-wrapper hidden" id="userNavActions">
+          <button type="button" class="profile-trigger" id="profileDropdownTrigger">
+            <span class="profile-avatar" id="headerUserAvatar"><i class="fa-solid fa-user"></i></span>
+            <span class="profile-name" id="headerUserName">Student</span>
+            <i class="fa-solid fa-chevron-down" style="font-size:0.75rem;color:var(--secondary-text);"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdownMenu">
+            <a href="dashboard.html" class="dropdown-item"><i class="fa-solid fa-gauge-high"></i> Student Dashboard</a>
+            <a href="profile.html" class="dropdown-item"><i class="fa-solid fa-id-card"></i> My Profile</a>
+            <a href="profile.html#account-settings" class="dropdown-item"><i class="fa-solid fa-gear"></i> Account Settings</a>
+            <a href="profile.html#change-password" class="dropdown-item"><i class="fa-solid fa-key"></i> Change Password</a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item logout-btn" id="headerLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-wrapper">
+    <div class="container">
+      <div id="profileLoading" class="empty-state-box">
+        <div class="spinner" style="margin:0 auto 12px;"></div>
+        <p>Loading student profile...</p>
+      </div>
+
+      <div id="profileContent" class="profile-grid hidden">
+        <!-- Sidebar: Photo & Account Info -->
+        <aside class="profile-sidebar-card">
+          <div class="profile-photo-large" id="profilePhotoBox">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <h2 id="profileSidebarName" style="font-size:1.3rem;margin-bottom:4px;">Student Name</h2>
+          <p style="color:var(--primary-purple);font-weight:700;font-size:0.9rem;margin-bottom:14px;" id="profileStudentId">PH-0000</p>
+
+          <label for="updatePhotoInput" class="btn btn-secondary btn-sm btn-block" style="cursor:pointer;">
+            <i class="fa-solid fa-camera"></i> Update Profile Photo
+          </label>
+          <input type="file" id="updatePhotoInput" accept="image/png,image/jpeg,image/webp" class="hidden" />
+
+          <div class="info-kv-list">
+            <div class="info-kv-row"><span>Registration Date</span><span id="infoRegDate">--</span></div>
+            <div class="info-kv-row"><span>Account Status</span><span id="infoAccountStatus">--</span></div>
+            <div class="info-kv-row"><span>Email Verified</span><span id="infoEmailVerified">--</span></div>
+          </div>
+        </aside>
+
+        <!-- Main Forms -->
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <!-- Personal & Educational Information -->
+          <section class="card" id="account-settings">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h2 style="font-size:1.4rem;">Personal &amp; Educational Information</h2>
+                <p class="card-text">View or update your student profile stored in Supabase.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="toggleEditProfileBtn">
+                <i class="fa-solid fa-pen-to-square"></i> Edit Profile
+              </button>
+            </div>
+
+            <form id="profileUpdateForm">
+              <h4 style="color:var(--primary-purple);margin-bottom:12px;">Personal Information</h4>
+              <div class="grid-2" style="gap:16px;">
+                <div class="form-group">
+                  <label class="form-label" for="profFullName">Full Name</label>
+                  <input type="text" id="profFullName" class="form-control" disabled required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profEmail">Email Address</label>
+                  <input type="email" id="profEmail" class="form-control" readonly />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profMobile">Mobile Number</label>
+                  <input type="tel" id="profMobile" class="form-control" disabled />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profAge">Age</label>
+                  <input type="number" id="profAge" class="form-control" min="15" max="80" disabled />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profCity">City</label>
+                  <input type="text" id="profCity" class="form-control" disabled />
+                </div>
+              </div>
+
+              <h4 style="color:var(--primary-purple);margin:14px 0 12px;">Educational Information</h4>
+              <div class="grid-2" style="gap:16px;">
+                <div class="form-group">
+                  <label class="form-label" for="profEducation">Education</label>
+                  <select id="profEducation" class="form-select" disabled>
+                    <option value="">Select Education</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="B.Tech">B.Tech</option>
+                    <option value="BE">BE</option>
+                    <option value="BCA">BCA</option>
+                    <option value="BSc">BSc</option>
+                    <option value="BCS">BCS</option>
+                    <option value="MCA">MCA</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profCollege">College Name</label>
+                  <input type="text" id="profCollege" class="form-control" disabled />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profBranch">Branch</label>
+                  <input type="text" id="profBranch" class="form-control" disabled />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profYear">Academic Year</label>
+                  <select id="profYear" class="form-select" disabled>
+                    <option value="">Select Year</option>
+                    <option value="First Year">First Year</option>
+                    <option value="Second Year">Second Year</option>
+                    <option value="Third Year">Third Year</option>
+                    <option value="Final Year">Final Year</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary hidden" id="saveProfileChangesBtn">
+                <i class="fa-solid fa-floppy-disk"></i> Save Changes
+              </button>
+            </form>
+          </section>
+
+          <!-- Change Password -->
+          <section class="card" id="change-password">
+            <h2 style="font-size:1.4rem;margin-bottom:6px;">Change Password</h2>
+            <p class="card-text" style="margin-bottom:20px;">Update your Supabase account password securely.</p>
+
+            <form id="changePasswordForm">
+              <div class="grid-2" style="gap:16px;">
+                <div class="form-group">
+                  <label class="form-label" for="newAccountPassword">New Password</label>
+                  <input type="password" id="newAccountPassword" class="form-control" minlength="6" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="confirmAccountPassword">Confirm New Password</label>
+                  <input type="password" id="confirmAccountPassword" class="form-control" minlength="6" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-key"></i> Change Password
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

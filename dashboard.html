@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | ProjectHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-logo-icon"><i class="fa-solid fa-layer-group"></i></span>
+        <span>PROJECT<span>HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore-projects.html" class="nav-link">Explore Projects</a>
+        <a href="services.html" class="nav-link">Our Services</a>
+        <a href="my-projects.html" class="nav-link">My Projects</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <div class="mobile-auth-slot hidden" id="mobileAuthSlot"></div>
+      </nav>
+      <div class="nav-actions">
+        <div class="auth-guest-btns" id="guestNavActions">
+          <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+        </div>
+        <div class="profile-menu-wrapper hidden" id="userNavActions">
+          <button type="button" class="profile-trigger" id="profileDropdownTrigger">
+            <span class="profile-avatar" id="headerUserAvatar"><i class="fa-solid fa-user"></i></span>
+            <span class="profile-name" id="headerUserName">Student</span>
+            <i class="fa-solid fa-chevron-down" style="font-size:0.75rem;color:var(--secondary-text);"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdownMenu">
+            <a href="dashboard.html" class="dropdown-item"><i class="fa-solid fa-gauge-high"></i> Student Dashboard</a>
+            <a href="profile.html" class="dropdown-item"><i class="fa-solid fa-id-card"></i> My Profile</a>
+            <a href="profile.html#account-settings" class="dropdown-item"><i class="fa-solid fa-gear"></i> Account Settings</a>
+            <a href="profile.html#change-password" class="dropdown-item"><i class="fa-solid fa-key"></i> Change Password</a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item logout-btn" id="headerLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-wrapper">
+    <div class="container">
+      <div id="dashboardGateMessage" class="empty-state-box">
+        <div class="spinner" style="margin:0 auto 12px;"></div>
+        <p>Loading your student dashboard...</p>
+      </div>
+
+      <div id="dashboardContent" class="hidden">
+        <div class="dashboard-welcome slide-up-enter">
+          <div>
+            <div class="student-id-pill"><i class="fa-solid fa-id-badge"></i> Student ID: <span id="dashStudentId">--</span></div>
+            <h1>Welcome, <span id="dashStudentName">Student</span></h1>
+            <p id="dashAcademicSubtitle">Academic workspace for your projects, custom builds, and resources.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="custom-project.html" class="btn btn-outline-light"><i class="fa-solid fa-wand-magic-sparkles"></i> Request Custom Project</a>
+            <a href="my-projects.html" class="btn btn-secondary"><i class="fa-solid fa-folder-open"></i> Open My Projects</a>
+          </div>
+        </div>
+
+        <!-- Real-time Database Counts (0 initially, never fake numbers) -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            <div>
+              <div class="stat-value" id="statPurchasesCount">0</div>
+              <div class="stat-label">Purchased Projects</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-heart"></i></div>
+            <div>
+              <div class="stat-value" id="statWishlistCount">0</div>
+              <div class="stat-label">Saved Wishlist</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-code-branch"></i></div>
+            <div>
+              <div class="stat-value" id="statCustomCount">0</div>
+              <div class="stat-label">Custom Requests</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-receipt"></i></div>
+            <div>
+              <div class="stat-value" id="statPaymentsCount">0</div>
+              <div class="stat-label">Verified Payments</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
+            <h3 class="card-title">Explore Ready-Made Projects</h3>
+            <p class="card-text" style="margin-bottom:18px;">Browse project categories, inspect features, and try live demonstrations.</p>
+            <a href="explore-projects.html" class="btn btn-primary btn-sm">Explore Now</a>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-hammer"></i></div>
+            <h3 class="card-title">Custom Project Development</h3>
+            <p class="card-text" style="margin-bottom:18px;">Submit your college mini, major, or final year project specifications.</p>
+            <a href="custom-project.html" class="btn btn-primary btn-sm">Build My Project</a>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-user-pen"></i></div>
+            <h3 class="card-title">Manage Student Profile</h3>
+            <p class="card-text" style="margin-bottom:18px;">Update your personal details, academic information, photo, or password.</p>
+            <a href="profile.html" class="btn btn-secondary btn-sm">Go to Profile</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
