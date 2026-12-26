@@ -21,6 +21,16 @@ let allLoadedProjects = [];
 let userWishlistIds = new Set();
 let selectedCategoryFilter = "all";
 
+function isValidUuid(value) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(value || ""));
+}
+
+function formatProjectPrice(amount) {
+  const num = Number(amount || 0);
+  if (num === 0) return "Free";
+  return window.ProjectHub.formatINR(num);
+}
+
 async function loadCategoriesAndProjects() {
   const { supabase } = window.ProjectHub;
   let categories = [...DEFAULT_CATEGORIES];
@@ -214,7 +224,7 @@ function renderProjectsList(list) {
                 ${techs.map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join("")}
               </div>
               <div class="project-card-footer">
-                <div class="project-price">${formatINR(proj.price)}</div>
+                <div class="project-price">${formatProjectPrice(proj.price)}</div>
                 <a href="project-details.html?id=${encodeURIComponent(proj.id)}" class="btn btn-primary btn-sm">
                   View Details <i class="fa-solid fa-arrow-right"></i>
                 </a>
@@ -234,6 +244,10 @@ function renderProjectsList(list) {
 
 async function toggleWishlist(projectId, btnEl) {
   if (!window.ProjectHub.ensureSupabaseReady()) return;
+  if (!isValidUuid(projectId)) {
+    window.ProjectHub.showToast("Wishlist is available for published catalog projects only.", "info");
+    return;
+  }
   const { user } = await window.ProjectHubAuth.getCurrentSessionAndProfile();
   if (!user) {
     window.ProjectHub.showToast("Please log in to save projects to your wishlist.", "warning");
@@ -341,7 +355,7 @@ async function initProjectDetailsPage() {
   let project = null;
   let isPurchased = false;
 
-  if (projectId && supabase) {
+  if (projectId && supabase && isValidUuid(projectId)) {
     const { data } = await supabase
       .from("projects")
       .select("*")
@@ -463,7 +477,7 @@ async function initProjectDetailsPage() {
 
       <aside class="details-sidebar-card">
         <div class="section-badge">${escapeHtml(project.project_type || "Academic Project")}</div>
-        <div style="font-size:2.1rem;font-weight:800;color:var(--primary-purple);margin-bottom:16px;">${formatINR(project.price)}</div>
+        <div style="font-size:2.1rem;font-weight:800;color:var(--primary-purple);margin-bottom:16px;">${formatProjectPrice(project.price)}</div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;font-size:0.9rem;color:var(--secondary-text);">
           <div><i class="fa-solid fa-signal" style="color:var(--primary-purple);width:22px;"></i>Level: <strong>${escapeHtml(project.difficulty_level || "Intermediate")}</strong></div>
           <div><i class="fa-solid fa-code" style="color:var(--primary-purple);width:22px;"></i>Stack: <strong>${escapeHtml(project.technology)}</strong></div>
@@ -483,6 +497,8 @@ async function initProjectDetailsPage() {
           ${
             isPurchased
               ? `<a href="my-projects.html" class="btn btn-primary btn-block"><i class="fa-solid fa-check"></i> Purchased (View in My Projects)</a>`
+              : Number(project.price || 0) <= 0
+              ? `<button type="button" id="freeProjectBtn" class="btn btn-primary btn-block"><i class="fa-solid fa-rocket"></i> Free Showcase Project</button>`
               : `<button type="button" id="purchaseProjectBtn" class="btn btn-primary btn-block"><i class="fa-solid fa-cart-shopping"></i> Purchase Project</button>`
           }
         </div>
@@ -491,7 +507,19 @@ async function initProjectDetailsPage() {
   `;
 
   document.getElementById("purchaseProjectBtn")?.addEventListener("click", () => {
+    if (!isValidUuid(project.id)) {
+      window.ProjectHub.showToast("This showcase project is not yet linked to checkout.", "info");
+      return;
+    }
     window.ProjectHubPayment.initiateReadyMadePayment(project);
+  });
+
+  document.getElementById("freeProjectBtn")?.addEventListener("click", () => {
+    if (project.demo_url) {
+      window.open(project.demo_url, "_blank", "noopener,noreferrer");
+    } else {
+      window.ProjectHub.showToast("This free project showcase has no downloadable archive yet.", "info");
+    }
   });
 
   root.querySelectorAll(".download-resource-btn").forEach((btn) => {

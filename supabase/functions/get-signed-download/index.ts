@@ -6,12 +6,25 @@
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+function getCorsHeaders(req: Request): Record<string, string> {
+  const allowedRaw = Deno.env.get("ALLOWED_ORIGIN") || "*";
+  const allowedList = allowedRaw.split(",").map((o) => o.trim()).filter(Boolean);
+  const reqOrigin = req.headers.get("Origin") || "";
+  const origin = allowedList.includes("*")
+    ? "*"
+    : allowedList.includes(reqOrigin)
+    ? reqOrigin
+    : allowedList[0];
+
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Vary": "Origin",
+  };
+}
 
 serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }

@@ -6,10 +6,31 @@
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+function getCorsHeaders(req: Request): Record<string, string> {
+  const allowedRaw = Deno.env.get("ALLOWED_ORIGIN") || "*";
+  const allowedList = allowedRaw.split(",").map((o) => o.trim()).filter(Boolean);
+  const reqOrigin = req.headers.get("Origin") || "";
+  const origin = allowedList.includes("*")
+    ? "*"
+    : allowedList.includes(reqOrigin)
+    ? reqOrigin
+    : allowedList[0];
+
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Vary": "Origin",
+  };
+}
+
+function timingSafeEqualHex(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
 
 async function computeHmacSha256Hex(secret: string, message: string): Promise<string> {
   const enc = new TextEncoder();
@@ -27,6 +48,7 @@ async function computeHmacSha256Hex(secret: string, message: string): Promise<st
 }
 
 serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
@@ -40,10 +62,17 @@ serve(async (req) => {
       });
     }
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const razorpayKeySecret = Deno.env.get("RAZORPAY_KEY_SECRET")!;
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
+    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const razorpayKeySecret = Deno.env.get("RAZORPAY_KEY_SECRET");
+
+    if (!supabaseUrl || !supabaseAnonKey || !supabaseServiceKey || !razorpayKeySecret) {
+      return new Response(JSON.stringify({ error: "Server payment configuration is incomplete." }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const userClient = createClient(supabaseUrl, supabaseAnonKey, {
       global: { headers: { Authorization: authHeader } },
@@ -75,7 +104,7 @@ serve(async (req) => {
       `${razorpay_order_id}|${razorpay_payment_id}`
     );
 
-    if (expectedSignature !== razorpay_signature) {
+    if (!timingSafeEqualHex(expectedSignature, razorpay_signature)) {
       return new Response(JSON.stringify({ error: "Invalid payment signature" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },

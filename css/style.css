@@ -287,7 +287,16 @@ button {
   box-shadow: 0 6px 16px rgba(108, 34, 201, 0.25);
 }
 
-.brand-logo span {
+.brand-logo-icon,
+.brand-logo-icon i {
+  color: var(--white);
+}
+
+.brand-logo > span:not(.brand-logo-icon) {
+  color: inherit;
+}
+
+.brand-logo > span:not(.brand-logo-icon) > span {
   color: var(--primary-purple);
 }
 
@@ -1494,6 +1503,10 @@ button {
 .footer-brand .brand-logo {
   color: var(--white);
   margin-bottom: 16px;
+}
+
+.footer-brand .brand-logo > span:not(.brand-logo-icon) > span {
+  color: #c4b5fd;
 }
 
 .footer-brand p {

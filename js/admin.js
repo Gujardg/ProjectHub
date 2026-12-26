@@ -59,16 +59,16 @@ async function loadAllAdminData() {
 
   const [studentsRes, projectsRes, catsRes, reqsRes, ordersRes, paysRes, teamRes, msgsRes, faqsRes, contentRes] =
     await Promise.all([
-      supabase.from("profiles").select("*").order("created_at", { ascending: false }),
-      supabase.from("projects").select("*").order("created_at", { ascending: false }),
-      supabase.from("project_categories").select("*").order("display_order", { ascending: true }),
-      supabase.from("custom_requests").select("*").order("created_at", { ascending: false }),
-      supabase.from("orders").select("*, profiles(full_name, email), projects(title)").order("created_at", { ascending: false }),
-      supabase.from("payments").select("*, profiles(full_name, email)").order("created_at", { ascending: false }),
-      supabase.from("team_members").select("*").order("display_order", { ascending: true }),
-      supabase.from("contact_messages").select("*").order("created_at", { ascending: false }),
-      supabase.from("faqs").select("*").order("display_order", { ascending: true }),
-      supabase.from("site_content").select("*")
+      supabase.from("profiles").select("*").order("created_at", { ascending: false }).limit(200),
+      supabase.from("projects").select("*").order("created_at", { ascending: false }).limit(200),
+      supabase.from("project_categories").select("*").order("display_order", { ascending: true }).limit(100),
+      supabase.from("custom_requests").select("*").order("created_at", { ascending: false }).limit(200),
+      supabase.from("orders").select("*, profiles(full_name, email), projects(title)").order("created_at", { ascending: false }).limit(200),
+      supabase.from("payments").select("*, profiles(full_name, email)").order("created_at", { ascending: false }).limit(200),
+      supabase.from("team_members").select("*").order("display_order", { ascending: true }).limit(100),
+      supabase.from("contact_messages").select("*").order("created_at", { ascending: false }).limit(200),
+      supabase.from("faqs").select("*").order("display_order", { ascending: true }).limit(100),
+      supabase.from("site_content").select("*").limit(100)
     ]);
 
   adminCache = {

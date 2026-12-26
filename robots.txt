@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /dashboard.html
+Disallow: /my-projects.html
+Disallow: /profile.html
+Disallow: /custom-project.html

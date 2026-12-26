@@ -115,8 +115,17 @@ CREATE POLICY "Students can accept or reject quotation on own request"
     public.is_admin()
     OR (
       auth.uid() = user_id
-      AND payment_status = (SELECT payment_status FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
-      AND quotation IS NOT DISTINCT FROM (SELECT quotation FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
+      AND approval_status IN ('pending', 'accepted', 'rejected')
+      AND user_id = (SELECT cr.user_id FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
+      AND request_code = (SELECT cr.request_code FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
+      AND payment_status = (SELECT cr.payment_status FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
+      AND request_status = (SELECT cr.request_status FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
+      AND quotation IS NOT DISTINCT FROM (SELECT cr.quotation FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
+      AND admin_notes IS NOT DISTINCT FROM (SELECT cr.admin_notes FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
+      AND assigned_team_member IS NOT DISTINCT FROM (SELECT cr.assigned_team_member FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
+      AND delivery_source_path IS NOT DISTINCT FROM (SELECT cr.delivery_source_path FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
+      AND delivery_docs_path IS NOT DISTINCT FROM (SELECT cr.delivery_docs_path FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
+      AND razorpay_order_id IS NOT DISTINCT FROM (SELECT cr.razorpay_order_id FROM public.custom_requests cr WHERE cr.id = custom_requests.id)
     )
   );
 

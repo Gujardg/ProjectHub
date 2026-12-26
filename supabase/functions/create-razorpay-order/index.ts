@@ -7,12 +7,25 @@
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+function getCorsHeaders(req: Request): Record<string, string> {
+  const allowedRaw = Deno.env.get("ALLOWED_ORIGIN") || "*";
+  const allowedList = allowedRaw.split(",").map((o) => o.trim()).filter(Boolean);
+  const reqOrigin = req.headers.get("Origin") || "";
+  const origin = allowedList.includes("*")
+    ? "*"
+    : allowedList.includes(reqOrigin)
+    ? reqOrigin
+    : allowedList[0];
+
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Vary": "Origin",
+  };
+}
 
 serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
@@ -81,6 +94,23 @@ serve(async (req) => {
         });
       }
 
+      // Prevent duplicate purchases for already-paid ready-made projects
+      const { data: existingPaidOrder } = await adminClient
+        .from("orders")
+        .select("id")
+        .eq("user_id", user.id)
+        .eq("project_id", project_id)
+        .eq("payment_status", "paid")
+        .limit(1)
+        .maybeSingle();
+
+      if (existingPaidOrder) {
+        return new Response(JSON.stringify({ error: "You have already purchased this project." }), {
+          status: 409,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
       amountInRupees = Number(project.price);
       receipt = `proj_${project.id.slice(0, 8)}_${Date.now()}`;
     } else if (payment_type === "custom") {
@@ -101,6 +131,13 @@ serve(async (req) => {
       if (reqError || !customReq) {
         return new Response(JSON.stringify({ error: "Custom project request not found" }), {
           status: 404,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      if (customReq.payment_status === "paid") {
+        return new Response(JSON.stringify({ error: "This custom project request is already paid." }), {
+          status: 409,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
