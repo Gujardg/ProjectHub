@@ -2,6 +2,63 @@
    PROJECTHUB - Authentication, Header Session & Student Registration
    ============================================================================ */
 
+async function ensureUserProfile(user) {
+  const { supabase } = window.ProjectHub;
+  if (!supabase || !user?.id) return null;
+
+  const meta = user.user_metadata || {};
+  const metaName = (meta.full_name || meta.name || user.email?.split("@")[0] || "Student").trim();
+  const metaPhoto = (meta.profile_photo || meta.avatar_url || meta.picture || "").trim();
+
+  const { data: existing } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!existing) {
+    const insertPayload = {
+      id: user.id,
+      full_name: metaName,
+      email: user.email,
+      profile_photo: metaPhoto || null,
+      mobile: meta.mobile || null,
+      role: "student"
+    };
+    const { data: created, error } = await supabase
+      .from("profiles")
+      .insert(insertPayload)
+      .select("*")
+      .maybeSingle();
+    if (!error && created) return created;
+
+    // Fallback re-fetch in case the DB trigger inserted the row concurrently
+    const { data: refetched } = await supabase
+      .from("profiles")
+      .select("*")
+      .eq("id", user.id)
+      .maybeSingle();
+    return refetched || null;
+  }
+
+  // Update missing display fields after OAuth login without overwriting user edits
+  const updates = {};
+  if (!existing.full_name && metaName) updates.full_name = metaName;
+  if (!existing.profile_photo && metaPhoto) updates.profile_photo = metaPhoto;
+  if (Object.keys(updates).length > 0) {
+    updates.updated_at = new Date().toISOString();
+    const { data: updated } = await supabase
+      .from("profiles")
+      .update(updates)
+      .eq("id", user.id)
+      .select("*")
+      .maybeSingle();
+    return updated || { ...existing, ...updates };
+  }
+
+  return existing;
+}
+
 async function getCurrentSessionAndProfile() {
   const { supabase } = window.ProjectHub;
   if (!supabase) return { user: null, profile: null };
@@ -9,12 +66,7 @@ async function getCurrentSessionAndProfile() {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session?.user) return { user: null, profile: null };
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("id", session.user.id)
-    .maybeSingle();
-
+  const profile = await ensureUserProfile(session.user);
   return { user: session.user, profile };
 }
 
@@ -31,12 +83,21 @@ async function syncHeaderAuthUI() {
     if (guestNav) guestNav.classList.add("hidden");
     if (userNav) userNav.classList.remove("hidden");
 
-    const displayName = profile?.full_name || user.user_metadata?.full_name || user.email.split("@")[0];
+    const displayName =
+      profile?.full_name ||
+      user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      user.email.split("@")[0];
     if (nameEl) nameEl.textContent = displayName;
 
     if (avatarEl) {
-      if (profile?.profile_photo) {
-        avatarEl.innerHTML = `<img src="${window.ProjectHub.escapeHtml(profile.profile_photo)}" alt="${window.ProjectHub.escapeHtml(displayName)}" />`;
+      const photoUrl =
+        profile?.profile_photo ||
+        user.user_metadata?.avatar_url ||
+        user.user_metadata?.picture ||
+        "";
+      if (photoUrl) {
+        avatarEl.innerHTML = `<img src="${window.ProjectHub.escapeHtml(photoUrl)}" alt="${window.ProjectHub.escapeHtml(displayName)}" referrerpolicy="no-referrer" />`;
       } else {
         avatarEl.textContent = displayName.charAt(0).toUpperCase();
       }
@@ -156,7 +217,7 @@ function initRegisterPage() {
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/dashboard.html`,
+          emailRedirectTo: new URL("dashboard.html", window.location.href).href,
           data: {
             full_name: fullName,
             mobile,
@@ -221,6 +282,23 @@ function initLoginPage() {
   const forgotForm = document.getElementById("forgotPasswordForm");
   const resendBtn = document.getElementById("resendVerifyBtn");
   const resetForm = document.getElementById("resetPasswordForm");
+  const googleLoginBtn = document.getElementById("googleLoginBtn");
+
+  // Surface OAuth errors or cancelled login attempts from redirect query/hash
+  const queryParams = new URLSearchParams(window.location.search);
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const oauthError =
+    queryParams.get("error_description") ||
+    hashParams.get("error_description") ||
+    queryParams.get("error") ||
+    hashParams.get("error");
+  if (oauthError) {
+    const cleanMsg = oauthError.toLowerCase().includes("cancel") || oauthError.toLowerCase().includes("access_denied")
+      ? "Google sign-in was cancelled. You can try again or log in with your email and password."
+      : `Google sign-in failed: ${oauthError}`;
+    showInlineAlert(alertBox, cleanMsg, "danger");
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
 
   // Detect password recovery callback
   if (window.location.hash.includes("type=recovery")) {
@@ -228,6 +306,46 @@ function initLoginPage() {
     resetForm?.classList.remove("hidden");
     showInlineAlert(alertBox, "Enter your new password below to complete recovery.", "info");
   }
+
+  // Google OAuth Sign-In via Supabase Auth
+  googleLoginBtn?.addEventListener("click", async () => {
+    if (!window.ProjectHub.ensureSupabaseReady()) return;
+
+    const originalHtml = googleLoginBtn.innerHTML;
+    googleLoginBtn.disabled = true;
+    googleLoginBtn.innerHTML =
+      '<span class="spinner" style="width:18px;height:18px;border-width:2px;"></span><span>Redirecting to Google...</span>';
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const safeRedirect = params.get("redirect");
+      const targetPath =
+        safeRedirect && !safeRedirect.startsWith("http") && !safeRedirect.startsWith("//")
+          ? safeRedirect.replace(/^\/+/, "")
+          : "dashboard.html";
+      const redirectTo = new URL(targetPath, window.location.href).href;
+
+      const { error } = await window.ProjectHub.supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo,
+          queryParams: {
+            prompt: "select_account"
+          }
+        }
+      });
+
+      if (error) throw error;
+    } catch (err) {
+      showInlineAlert(
+        alertBox,
+        err?.message || "Could not start Google sign-in. Please ensure Google OAuth is enabled in Supabase.",
+        "danger"
+      );
+      googleLoginBtn.disabled = false;
+      googleLoginBtn.innerHTML = originalHtml;
+    }
+  });
 
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -268,7 +386,7 @@ function initLoginPage() {
     if (!window.ProjectHub.ensureSupabaseReady()) return;
     const email = document.getElementById("forgotEmail").value.trim();
     const { error } = await window.ProjectHub.supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/login.html`
+      redirectTo: new URL("login.html", window.location.href).href
     });
     if (error) {
       window.ProjectHub.showToast(error.message, "error");
@@ -319,6 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 window.ProjectHubAuth = {
   getCurrentSessionAndProfile,
+  ensureUserProfile,
   syncHeaderAuthUI,
   logoutUser
 };

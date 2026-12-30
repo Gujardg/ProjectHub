@@ -7,14 +7,13 @@
 const SUPABASE_URL = "https://fhonlrseurdsetsjptfh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_dbhsNhNnzC8cpOdXN5NxAg_xRrK-kz2";
 
-// Editable Contact & Media Placeholders (Leave empty until you add your real info)
+// Official Contact & Media Configuration
 const SITE_CONTACT_CONFIG = {
   // <!-- ADD YOUR HERO IMAGE URL HERE -->
   heroImageUrl: "",
-  // <!-- ADD YOUR CONTACT INFORMATION HERE -->
-  officialEmail: "",
+  officialEmail: "projecthub034@gmail.com",
   whatsappNumber: "",
-  contactNumber: "",
+  contactNumber: "+91 99603 79102",
   instagramUrl: "",
   linkedinUrl: "",
   youtubeUrl: ""

@@ -151,6 +151,60 @@
   color: var(--secondary-text);
 }
 
+/* OAuth Divider & Google Login Button */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--secondary-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--white);
+  color: var(--dark-text);
+  border: 1.5px solid var(--border-color);
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.btn-google:hover:not(:disabled) {
+  background: #f8f7fc;
+  border-color: var(--primary-purple);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.btn-google:focus-visible {
+  outline: 2px solid var(--primary-purple);
+  outline-offset: 2px;
+}
+
+.btn-google:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+.google-logo-svg {
+  flex-shrink: 0;
+  display: block;
+}
+
 /* Profile Photo Preview in Register */
 .avatar-upload-row {
   display: flex;

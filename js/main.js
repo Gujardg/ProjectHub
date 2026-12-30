@@ -57,13 +57,26 @@ async function hydrateSiteContent() {
     heroContainer.innerHTML = `<img src="${escapeHtml(heroUrl)}" alt="ProjectHub Hero Visual" />`;
   }
 
-  // Hydrate Footer Contact Info
-  const emailEl = document.querySelector('[data-contact="email"]');
-  const phoneEl = document.querySelector('[data-contact="phone"]');
-  const waEl = document.querySelector('[data-contact="whatsapp"]');
-  if (emailEl && content.official_email) emailEl.textContent = content.official_email;
-  if (phoneEl && content.contact_number) phoneEl.textContent = content.contact_number;
-  if (waEl && content.whatsapp_number) waEl.textContent = content.whatsapp_number;
+  // Hydrate Footer Contact Info (clickable mailto: and tel: links)
+  document.querySelectorAll('[data-contact="email"]').forEach((emailEl) => {
+    if (!content.official_email) return;
+    const email = content.official_email.trim();
+    emailEl.innerHTML = `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`;
+  });
+
+  document.querySelectorAll('[data-contact="phone"]').forEach((phoneEl) => {
+    if (!content.contact_number) return;
+    const phone = content.contact_number.trim();
+    const telHref = phone.replace(/[^\d+]/g, "");
+    phoneEl.innerHTML = `<a href="tel:${escapeHtml(telHref)}">${escapeHtml(phone)}</a>`;
+  });
+
+  document.querySelectorAll('[data-contact="whatsapp"]').forEach((waEl) => {
+    if (!content.whatsapp_number) return;
+    const wa = content.whatsapp_number.trim();
+    const waDigits = wa.replace(/\D/g, "");
+    waEl.innerHTML = `<a href="https://wa.me/${escapeHtml(waDigits)}" target="_blank" rel="noopener noreferrer">${escapeHtml(wa)}</a>`;
+  });
 
   // Hydrate Social Links
   const socialMap = {

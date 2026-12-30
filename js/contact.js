@@ -25,9 +25,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   const emailEl = document.getElementById("contactEmailValue");
   const waEl = document.getElementById("contactWhatsappValue");
   const phoneEl = document.getElementById("contactPhoneValue");
-  if (emailEl && contactData.official_email) emailEl.textContent = contactData.official_email;
-  if (waEl && contactData.whatsapp_number) waEl.textContent = contactData.whatsapp_number;
-  if (phoneEl && contactData.contact_number) phoneEl.textContent = contactData.contact_number;
+  if (emailEl && contactData.official_email) {
+    const email = contactData.official_email.trim();
+    emailEl.innerHTML = `<a href="mailto:${escapeHtml(email)}" class="auth-link">${escapeHtml(email)}</a>`;
+  }
+  if (waEl && contactData.whatsapp_number) {
+    const wa = contactData.whatsapp_number.trim();
+    const waDigits = wa.replace(/\D/g, "");
+    waEl.innerHTML = `<a href="https://wa.me/${escapeHtml(waDigits)}" target="_blank" rel="noopener noreferrer" class="auth-link">${escapeHtml(wa)}</a>`;
+  }
+  if (phoneEl && contactData.contact_number) {
+    const phone = contactData.contact_number.trim();
+    const telHref = phone.replace(/[^\d+]/g, "");
+    phoneEl.innerHTML = `<a href="tel:${escapeHtml(telHref)}" class="auth-link">${escapeHtml(phone)}</a>`;
+  }
 
   const setSocialBtn = (id, url, label) => {
     const el = document.getElementById(id);

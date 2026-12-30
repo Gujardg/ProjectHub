@@ -356,7 +356,7 @@ const projects = [
     problem_statement:
       "Manual supervision is error-prone and cannot maintain consistent 24/7 awareness.",
     objectives:
-      "Implement a modular Python monitoring script that can be extended with sensors, cameras, or notification APIs.",
+      "Implement a modular Python monitoring script that can be extended with cameras, dashboards, or notification APIs.",
     technology: "Python, Monitoring, Automation",
     difficulty_level: "Intermediate",
     project_type: "Mini Project",
@@ -367,7 +367,7 @@ const projects = [
     features: [
       "Clean Python monitoring architecture",
       "Extensible alert & logging structure",
-      "Ideal base for IoT/CV extensions",
+      "Ideal base for computer vision & alert extensions",
       "Open GitHub repository reference"
     ]
   },
