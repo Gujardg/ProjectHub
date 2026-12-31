@@ -1,47 +1,41 @@
 /* ============================================================================
-   PROJECTHUB - Team Members Data (5 Empty Placeholders Initially)
+   PROJECTHUB - Team Members Data
    ============================================================================
-   HOW TO ADD YOUR TEAM MEMBERS LATER:
-   Option 1: Edit the 5 objects below with your real team member details & image URLs.
-   Option 2: Add team members directly from Admin Dashboard -> Team Management
-             (stored in the Supabase `team_members` table).
+   Option 1: Edit the objects below with your team member details & image URLs.
+   Option 2: Add/manage team members directly from Admin Dashboard -> Team
+             Management (stored in the Supabase `team_members` table).
    ============================================================================ */
 
 const teamMembersData = [
   {
-    // <!-- ADD YOUR TEAM MEMBER IMAGE URL HERE -->
-    imageUrl: "",
-    name: "",
-    designation: "",
-    skills: []
+    imageUrl: "assets/team/shubham-shinde.jpg",
+    name: "Shubham Shinde",
+    designation: "FDE Engg",
+    skills: ["Python", "R", "Data Modeling", "SQL", "Microsoft PowerPoint", "Microsoft Power BI"]
   },
   {
-    // <!-- ADD YOUR TEAM MEMBER IMAGE URL HERE -->
     imageUrl: "",
-    name: "",
-    designation: "",
-    skills: []
+    name: "Ayush Thokal",
+    designation: "Application Developer",
+    skills: ["XML", "JS", "HTML", "CSS", "Firebase"]
   },
   {
-    // <!-- ADD YOUR TEAM MEMBER IMAGE URL HERE -->
-    imageUrl: "",
-    name: "",
-    designation: "",
-    skills: []
+    imageUrl: "assets/team/vaishnavi-yadav.jpg",
+    name: "Vaishnavi Yadav",
+    designation: "Web Developer",
+    skills: ["HTML", "CSS", "JS", "Supabase"]
   },
   {
-    // <!-- ADD YOUR TEAM MEMBER IMAGE URL HERE -->
     imageUrl: "",
-    name: "",
-    designation: "",
-    skills: []
+    name: "Sayali Gujar",
+    designation: "Android Developer",
+    skills: ["XML", "Kotlin", "JS", "HTML", "CSS", "Supabase"]
   },
   {
-    // <!-- ADD YOUR TEAM MEMBER IMAGE URL HERE -->
     imageUrl: "",
-    name: "",
-    designation: "",
-    skills: []
+    name: "Diksha Lande",
+    designation: "DevOps",
+    skills: ["Deployment", "GitHub", "Git", "CMD", "Version Control"]
   }
 ];
 
